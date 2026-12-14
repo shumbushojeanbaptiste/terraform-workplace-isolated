@@ -1,7 +1,7 @@
-# Parking API Infrastructure (Terraform)
+# Application API Infrastructure (Terraform)
 
 This repository is a learning project for building reusable, environment-separated
-infrastructure for a Parking API. The target is to run the application in
+infrastructure for a Application API. The target is to run the application in
 development, staging, and production on real AWS. For now, AWS resources are
 simulated locally with LocalStack to avoid creating or paying for real AWS
 resources while developing.
@@ -21,7 +21,7 @@ The current configuration:
 This is an early learning setup, not a production deployment. The three
 environments currently have generated config files and tags/locals, but they do
 not yet have separate infrastructure or separate state. The EC2 configuration
-does not yet build, upload, or start the Parking API application. The
+does not yet build, upload, or start the Application API application. The
 `ami-12345678` value is only a LocalStack placeholder and is not a real AWS AMI.
 The AWS provider is currently configured for LocalStack; do not use this
 configuration to create real AWS resources.
@@ -178,7 +178,7 @@ terraform providers
 
 # Review managed resources and a specific resource's state
 terraform state list
-terraform state show 'aws_instance.parking_api[0]'
+terraform state show 'aws_instance.Application_api[0]'
 
 # Reconfigure the backend after changing backend settings
 terraform init -reconfigure
